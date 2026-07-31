@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Web3 Exchange</title>
+
+    <link rel="stylesheet" href="../Css/web3.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- =========================
+         CURSOR GLOW
+    ========================== -->
+
+    <div class="cursor"></div>
+
+    <!-- =========================
+         TOAST CONTAINER
+    ========================== -->
+
+    <div id="toastContainer"></div>
+
+    <!-- =========================
+         BACKGROUND EFFECTS
+    ========================== -->
+
+    <div class="bg-blur blur1"></div>
+    <div class="bg-blur blur2"></div>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header>
+
+        <!-- Logo -->
+
+        <div class="logo">
+
+            <i class="fa-brands fa-bitcoin"></i>
+
+            <span>Web3X</span>
+
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+
+        <div class="menu-toggle" id="menuToggle">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+        <!-- Navigation -->
+
+        <nav id="navbar">
+
+            <a href="#home">Home</a>
+            <a href="#market">Markets</a>
+            <a href="#dashboard">Trade</a>
+            <a href="#nft">NFT</a>
+            <a href="#earn">Earn</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+        <!-- Header Right -->
+
+        <div class="header-right">
+
+            <!-- Language -->
+
+            <div class="language">
+
+                <select id="languageSelect">
+
+                    <option value="en">English</option>
+
+                    <option value="fr">Français</option>
+
+                    <option value="es">Español</option>
+
+                    <option value="de">Deutsch</option>
+
+                    <option value="ar">العربية</option>
+
+                </select>
+
+            </div>
+
+            <!-- Notifications -->
+
+            <div class="notification">
+
+                <button id="notificationBtn">
+
+                    <i class="fa-solid fa-bell"></i>
+
+                    <span class="badge">3</span>
+
+                </button>
+
+                <div class="notification-dropdown">
+
+                    <p>📈 BTC +3.12%</p>
+
+                    <p>🚀 ETH Breaking Resistance</p>
+
+                    <p>🔥 SOL Pumping</p>
+
+                </div>
+
+            </div>
+
+            <!-- Authentication Buttons -->
+
+            <div class="header-buttons">
+
+                <a href="login.html">
+
+                    <button class="login">
+
+                        Login
+
+                    </button>
+
+                </a>
+
+                <a href="register.html">
+
+                    <button class="signup">
+
+                        Create Wallet
+
+                    </button>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- Mobile Overlay -->
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- ==========================================
+     HERO SECTION
+========================================== -->
+
+<section id="home" class="hero">
+
+    <!-- Parallax Background Layers -->
+
+    <div class="parallax-layer layer1"></div>
+    <div class="parallax-layer layer2"></div>
+    <div class="parallax-layer layer3"></div>
+
+    <!-- Hero Left -->
+
+    <div class="hero-left">
+
+        <h1>
+            Trade Crypto <br>
+            Without Limits
+        </h1>
+
+        <p>
+            A premium decentralized exchange powered by blockchain technology.
+            Buy, sell, swap and stake over 500+ cryptocurrencies securely.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button class="primary">
+                Start Trading
+            </button>
+
+            <button class="secondary">
+                Explore Markets
+            </button>
+
+        </div>
+
+        <!-- Statistics -->
+
+        <div class="stats">
+
+            <div>
+
+                <h2>$38B+</h2>
+
+                <p>Daily Volume</p>
+
+            </div>
+
+            <div>
+
+                <h2>120+</h2>
+
+                <p>Countries</p>
+
+            </div>
+
+            <div>
+
+                <h2>25M+</h2>
+
+                <p>Users</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Hero Right -->
+
+    <div class="hero-right">
+
+        <div class="glass-card">
+
+            <div class="coin">
+
+                <img
+                    src="https://cryptologos.cc/logos/bitcoin-btc-logo.png?v=032"
+                    alt="Bitcoin"
+                    loading="lazy">
+
+                <div>
+
+                    <h3>Bitcoin</h3>
+
+                    <p>BTC</p>
+
+                </div>
+
+                <span class="green">
+                    +$68,430
+                </span>
+
+            </div>
+
+            <div class="coin">
+
+                <img
+                    src="https://cryptologos.cc/logos/ethereum-eth-logo.png?v=032"
+                    alt="Ethereum"
+                    loading="lazy">
+
+                <div>
+
+                    <h3>Ethereum</h3>
+
+                    <p>ETH</p>
+
+                </div>
+
+                <span class="green">
+                    +$3,720
+                </span>
+
+            </div>
+
+            <div class="coin">
+
+                <img
+                    src="https://cryptologos.cc/logos/solana-sol-logo.png?v=032"
+                    alt="Solana"
+                    loading="lazy">
+
+                <div>
+
+                    <h3>Solana</h3>
+
+                    <p>SOL</p>
+
+                </div>
+
+                <span class="green">
+                    +$165
+                </span>
+
+            </div>
+
+            <button class="trade-now">
+
+                Trade Now
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ==========================================
+     SCROLL PROGRESS RING
+========================================== -->
+
+<div class="progress-ring">
+
+    <svg width="70" height="70">
+
+        <circle
+            class="progress-bg"
+            cx="35"
+            cy="35"
+            r="30">
+        </circle>
+
+        <circle
+            class="progress-bar"
+            cx="35"
+            cy="35"
+            r="30">
+        </circle>
+
+    </svg>
+
+</div>
+
+<!-- ==========================================
+     LIVE MARKET
+========================================== -->
+
+<section id="market" class="market">
+
+    <div class="container">
+
+        <!-- Section Heading -->
+
+        <div class="section-title">
+
+            <h2>Live Market</h2>
+
+            <p>
+                Top cryptocurrencies by market capitalization
+            </p>
+
+        </div>
+
+        <!-- Market Table -->
+
+        <div class="market-table">
+
+            <!-- Table Header -->
+
+            <div class="market-head">
+
+                <span>Coin</span>
+
+                <span>Price</span>
+
+                <span>24H</span>
+
+                <span>Market Cap</span>
+
+                <span>Action</span>
+
+            </div>
+
+            <!-- Bitcoin -->
+
+            <div class="market-row skeleton">
+
+                <div class="coin-info">
+
+                    <img
+                        src="https://cryptologos.cc/logos/bitcoin-btc-logo.png?v=032"
+                        alt="Bitcoin"
+                        loading="lazy">
+
+                    <div>
+
+                        <h3>Bitcoin</h3>
+
+                        <p>BTC</p>
+
+                    </div>
+
+                </div>
+
+                <div>$68,430</div>
+
+                <div class="positive">+3.62%</div>
+
+                <div>$1.35T</div>
+
+                <button>Trade</button>
+
+            </div>
+
+            <!-- Ethereum -->
+
+            <div class="market-row">
+
+                <div class="coin-info">
+
+                    <img
+                        src="https://cryptologos.cc/logos/ethereum-eth-logo.png?v=032"
+                        alt="Ethereum"
+                        loading="lazy">
+
+                    <div>
+
+                        <h3>Ethereum</h3>
+
+                        <p>ETH</p>
+
+                    </div>
+
+                </div>
+
+                <div>$3,720</div>
+
+                <div class="positive">+2.91%</div>
+
+                <div>$450B</div>
+
+                <button>Trade</button>
+
+            </div>
+
+            <!-- Solana -->
+
+            <div class="market-row">
+
+                <div class="coin-info">
+
+                    <img
+                        src="https://cryptologos.cc/logos/solana-sol-logo.png?v=032"
+                        alt="Solana"
+                        loading="lazy">
+
+                    <div>
+
+                        <h3>Solana</h3>
+
+                        <p>SOL</p>
+
+                    </div>
+
+                </div>
+
+                <div>$165</div>
+
+                <div class="negative">-0.82%</div>
+
+                <div>$72B</div>
+
+                <button>Trade</button>
+
+            </div>
+
+            <!-- BNB -->
+
+            <div class="market-row">
+
+                <div class="coin-info">
+
+                    <img
+                        src="https://cryptologos.cc/logos/binance-coin-bnb-logo.png?v=032"
+                        alt="BNB"
+                        loading="lazy">
+
+                    <div>
+
+                        <h3>BNB</h3>
+
+                        <p>BNB</p>
+
+                    </div>
+
+                </div>
+
+                <div>$720</div>
+
+                <div class="positive">+5.10%</div>
+
+                <div>$102B</div>
+
+                <button>Trade</button>
+
+            </div>
+
+            <!-- XRP -->
+
+            <div class="market-row">
+
+                <div class="coin-info">
+
+                    <img
+                        src="https://cryptologos.cc/logos/xrp-xrp-logo.png?v=032"
+                        alt="XRP"
+                        loading="lazy">
+
+                    <div>
+
+                        <h3>XRP</h3>
+
+                        <p>XRP</p>
+
+                    </div>
+
+                </div>
+
+                <div>$0.92</div>
+
+                <div class="positive">+1.44%</div>
+
+                <div>$51B</div>
+
+                <button>Trade</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     LIVE TRADINGVIEW CHART
+========================================== -->
+
+<section class="tradingview-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>Professional Live Chart</h2>
+
+            <p>
+                Real-time TradingView Candlestick Chart
+            </p>
+
+        </div>
+
+        <div class="chart-wrapper">
+
+            <div id="tradingview_chart"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+  <!-- ==========================================
+     TRADING DASHBOARD
+========================================== -->
+
+<section id="dashboard" class="dashboard">
+
+    <div class="container">
+
+        <!-- Section Heading -->
+
+        <div class="section-title">
+
+            <h2>Advanced Trading Dashboard</h2>
+
+            <p>
+                Professional trading tools for every investor.
+            </p>
+
+        </div>
+
+        <div class="dashboard-grid">
+
+            <!-- ==========================
+                 LIVE CHART
+            ========================== -->
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+
+                    <h3>BTC / USDT</h3>
+
+                    <span class="positive">
+                        +3.26%
+                    </span>
+
+                </div>
+
+                <div class="chart-area">
+
+                    <canvas id="priceChart"></canvas>
+
+                </div>
+
+            </div>
+
+            <!-- ==========================
+                 QUICK TRADE
+            ========================== -->
+
+            <div class="trade-card">
+
+                <h3>Quick Trade</h3>
+
+                <div class="trade-tabs">
+
+                    <button
+                        type="button"
+                        class="buy active">
+
+                        Buy
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="sell">
+
+                        Sell
+
+                    </button>
+
+                </div>
+
+                <form>
+
+                    <label for="payAmount">
+
+                        Pay
+
+                    </label>
+
+                    <input
+                        id="payAmount"
+                        type="number"
+                        placeholder="0.00">
+
+                    <select>
+
+                        <option>USDT</option>
+                        <option>BTC</option>
+                        <option>ETH</option>
+                        <option>BNB</option>
+
+                    </select>
+
+                    <label for="receiveAmount">
+
+                        Receive
+
+                    </label>
+
+                    <input
+                        id="receiveAmount"
+                        type="number"
+                        placeholder="0.00">
+
+                    <select>
+
+                        <option>BTC</option>
+                        <option>ETH</option>
+                        <option>SOL</option>
+                        <option>USDC</option>
+
+                    </select>
+
+                    <button
+                        type="submit"
+                        class="swap-btn">
+
+                        Swap Now
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     CRYPTO CONVERTER
+========================================== -->
+
+<section class="converter">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>Crypto Converter</h2>
+
+            <p>
+                Instantly convert between your favorite cryptocurrencies.
+            </p>
+
+        </div>
+
+        <div class="converter-box">
+
+            <input
+                type="number"
+                id="amount"
+                placeholder="Enter Amount">
+
+            <select id="fromCoin">
+
+                <option value="bitcoin">BTC</option>
+                <option value="ethereum">ETH</option>
+                <option value="solana">SOL</option>
+
+            </select>
+
+            <span class="converter-arrow">
+
+                <i class="fa-solid fa-right-left"></i>
+
+            </span>
+
+            <select id="toCurrency">
+
+                <option value="usd">USD</option>
+                <option value="usdt">USDT</option>
+                <option value="btc">BTC</option>
+
+            </select>
+
+            <button id="convertBtn">
+
+                Convert
+
+            </button>
+
+        </div>
+
+        <div class="converter-result">
+
+            <h3 id="conversionResult">
+
+                Conversion Result
+
+            </h3>
+
+        </div>
+
+    </div>
+
+</section>
+   <!-- ==========================================
+     LIVE ORDER BOOK
+========================================== -->
+
+<section class="orderbook">
+
+    <div class="container">
+
+        <!-- Section Heading -->
+
+        <div class="section-title">
+
+            <h2>Live Order Book</h2>
+
+            <p>
+                Latest buy and sell orders from the live market.
+            </p>
+
+        </div>
+
+        <!-- Order Book Table -->
+
+        <div class="order-table">
+
+            <!-- Table Header -->
+
+            <div class="order-head">
+
+                <span>Price</span>
+
+                <span>Amount</span>
+
+                <span>Total</span>
+
+                <span>Type</span>
+
+            </div>
+
+            <!-- Order Row 1 -->
+
+            <div class="order-row">
+
+                <span>$68,435</span>
+
+                <span>0.524 BTC</span>
+
+                <span>$35,859</span>
+
+                <span class="buy-order">
+                    BUY
+                </span>
+
+            </div>
+
+            <!-- Order Row 2 -->
+
+            <div class="order-row">
+
+                <span>$68,430</span>
+
+                <span>1.250 BTC</span>
+
+                <span>$85,537</span>
+
+                <span class="sell-order">
+                    SELL
+                </span>
+
+            </div>
+
+            <!-- Order Row 3 -->
+
+            <div class="order-row">
+
+                <span>$68,425</span>
+
+                <span>0.180 BTC</span>
+
+                <span>$12,316</span>
+
+                <span class="buy-order">
+                    BUY
+                </span>
+
+            </div>
+
+            <!-- Order Row 4 -->
+
+            <div class="order-row">
+
+                <span>$68,420</span>
+
+                <span>0.950 BTC</span>
+
+                <span>$65,000</span>
+
+                <span class="sell-order">
+                    SELL
+                </span>
+
+            </div>
+
+            <!-- Order Row 5 -->
+
+            <div class="order-row">
+
+                <span>$68,415</span>
+
+                <span>2.310 BTC</span>
+
+                <span>$158,040</span>
+
+                <span class="buy-order">
+                    BUY
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ==========================================
+     LIVE ORDER BOOK
+========================================== -->
+
+<section class="orderbook">
+
+    <div class="container">
+
+        <!-- Section Heading -->
+
+        <div class="section-title">
+
+            <h2>Live Order Book</h2>
+
+            <p>
+                Latest buy and sell orders from the live market.
+            </p>
+
+        </div>
+
+        <!-- Order Book Table -->
+
+        <div class="order-table">
+
+            <!-- Table Header -->
+
+            <div class="order-head">
+
+                <span>Price</span>
+
+                <span>Amount</span>
+
+                <span>Total</span>
+
+                <span>Type</span>
+
+            </div>
+
+            <!-- Order Row 1 -->
+
+            <div class="order-row">
+
+                <span>$68,435</span>
+
+                <span>0.524 BTC</span>
+
+                <span>$35,859</span>
+
+                <span class="buy-order">
+                    BUY
+                </span>
+
+            </div>
+
+            <!-- Order Row 2 -->
+
+            <div class="order-row">
+
+                <span>$68,430</span>
+
+                <span>1.250 BTC</span>
+
+                <span>$85,537</span>
+
+                <span class="sell-order">
+                    SELL
+                </span>
+
+            </div>
+
+            <!-- Order Row 3 -->
+
+            <div class="order-row">
+
+                <span>$68,425</span>
+
+                <span>0.180 BTC</span>
+
+                <span>$12,316</span>
+
+                <span class="buy-order">
+                    BUY
+                </span>
+
+            </div>
+
+            <!-- Order Row 4 -->
+
+            <div class="order-row">
+
+                <span>$68,420</span>
+
+                <span>0.950 BTC</span>
+
+                <span>$65,000</span>
+
+                <span class="sell-order">
+                    SELL
+                </span>
+
+            </div>
+
+            <!-- Order Row 5 -->
+
+            <div class="order-row">
+
+                <span>$68,415</span>
+
+                <span>2.310 BTC</span>
+
+                <span>$158,040</span>
+
+                <span class="buy-order">
+                    BUY
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--=========================================
+        FEATURES
+==========================================-->
+
+<section id="about" class="features">
+
+    <div class="section-title">
+
+        <h2>Why Choose Web3X?</h2>
+
+        <p>Built for speed, security, and decentralized finance.</p>
+
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <h3>Bank-Level Security</h3>
+
+            <p>
+                Multi-layer encryption and decentralized wallet protection.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <i class="fa-solid fa-bolt"></i>
+
+            <h3>Lightning Fast</h3>
+
+            <p>
+                Execute trades instantly with minimal blockchain latency.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            <h3>Advanced Analytics</h3>
+
+            <p>
+                Real-time charts, indicators, and portfolio insights.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <i class="fa-solid fa-coins"></i>
+
+            <h3>500+ Tokens</h3>
+
+            <p>
+                Trade Bitcoin, Ethereum, Solana, stablecoins, and hundreds more.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--=========================================
+        CRYPTO NEWS
+==========================================-->
+
+<section class="crypto-news">
+
+    <div class="section-title">
+
+        <h2>Latest Crypto News</h2>
+
+        <p>Stay updated with breaking blockchain and cryptocurrency news.</p>
+
+    </div>
+
+    <div class="news-grid">
+        <!-- JavaScript loads news here -->
+    </div>
+
+</section>
+
+<!--=========================================
+        MARKET SENTIMENT
+==========================================-->
+
+<section class="market-sentiment">
+
+    <div class="section-title">
+
+        <h2>Market Sentiment</h2>
+
+        <p>Track trending cryptocurrencies and investor confidence.</p>
+
+    </div>
+
+    <div class="sentiment-grid">
+
+        <div class="sentiment-card">
+
+            <h3>Fear &amp; Greed Index</h3>
+
+            <div class="fear-value">
+                <span id="fearGreed">Loading...</span>
+            </div>
+
+        </div>
+
+        <div class="sentiment-card">
+
+            <h3>Trending Coins</h3>
+
+            <div class="trending-coins">
+                <!-- JavaScript inserts coins -->
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--=========================================
+        DOWNLOAD APP
+==========================================-->
+
+<section class="mobile-app">
+
+    <div class="app-content">
+
+        <div class="app-text">
+
+            <h2>Trade Anywhere</h2>
+
+            <p>
+                Download the Web3X mobile application and trade cryptocurrencies
+                anytime, anywhere with lightning-fast execution.
+            </p>
+
+            <div class="store-buttons">
+
+                <button class="store-btn">
+
+                    <i class="fa-brands fa-google-play"></i>
+
+                    Google Play
+
+                </button>
+
+                <button class="store-btn">
+
+                    <i class="fa-brands fa-apple"></i>
+
+                    App Store
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="app-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=700"
+                alt="Mobile App"
+                loading="lazy">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--=========================================
+        STAKING
+==========================================-->
+
+<section id="earn" class="staking">
+
+    <div class="section-title">
+
+        <h2>Earn Passive Income</h2>
+
+        <p>Stake your crypto assets and receive rewards daily.</p>
+
+    </div>
+
+    <!-- Your staking cards here -->
+
+</section>
+
+<!--=========================================
+        NEWSLETTER
+==========================================-->
+
+<section id="contact" class="newsletter">
+
+    <div class="newsletter-box">
+
+        <h2>Join Our Community</h2>
+
+        <p>
+            Subscribe to receive crypto news, trading tips,
+            market updates, and exclusive Web3 announcements.
+        </p>
+
+        <form class="newsletter-form">
+
+            <input
+                type="email"
+                placeholder="Enter your email address"
+                required>
+
+            <button type="submit">
+                Subscribe
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!--=========================================
+        FOOTER
+==========================================-->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- Company -->
+
+        <div class="footer-column company-column">
+
+            <div class="footer-logo">
+
+                <i class="fa-brands fa-bitcoin"></i>
+
+                <span>Web3X</span>
+
+            </div>
+
+            <p>
+                Web3X is a next-generation decentralized cryptocurrency exchange
+                offering secure trading, staking, NFTs, DeFi services,
+                and Web3 financial solutions for millions of users worldwide.
+            </p>
+
+            <div class="social-links">
+
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-telegram-plane"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+
+            </div>
+
+        </div>
+
+        <!-- Products -->
+
+        <div class="footer-column">
+
+            <h3>Products</h3>
+
+            <ul>
+
+                <li><a href="#">Spot Trading</a></li>
+                <li><a href="#">Margin Trading</a></li>
+                <li><a href="#">Futures</a></li>
+                <li><a href="#">NFT Marketplace</a></li>
+                <li><a href="#">Launchpad</a></li>
+                <li><a href="#">Staking</a></li>
+                <li><a href="#">Savings</a></li>
+
+            </ul>
+
+        </div>
+
+        <!-- Company -->
+
+        <div class="footer-column">
+
+            <h3>Company</h3>
+
+            <ul>
+
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Partners</a></li>
+                <li><a href="#">Investors</a></li>
+                <li><a href="#">Press Center</a></li>
+                <li><a href="#">Affiliate Program</a></li>
+
+            </ul>
+
+        </div>
+
+        <!-- Support -->
+
+        <div class="footer-column">
+
+            <h3>Support</h3>
+
+            <ul>
+
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Security</a></li>
+                <li><a href="#">API Documentation</a></li>
+                <li><a href="#">Fees</a></li>
+                <li><a href="#">System Status</a></li>
+                <li><a href="#">Live Chat</a></li>
+
+            </ul>
+
+        </div>
+
+        <!-- Contact -->
+
+        <div class="footer-column">
+
+            <h3>Contact</h3>
+
+            <ul>
+
+                <li><i class="fas fa-envelope"></i> support@web3x.com</li>
+                <li><i class="fas fa-phone"></i> +1 (800) 555-2026</li>
+                <li><i class="fas fa-location-dot"></i> Global Headquarters</li>
+                <li><i class="fas fa-clock"></i> 24/7 Customer Support</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <div class="footer-bottom-left">
+            © 2026 Web3X Exchange. All Rights Reserved.
+        </div>
+
+        <div class="footer-bottom-right">
+
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+            <a href="#">AML Policy</a>
+            <a href="#">Risk Disclosure</a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- TradingView Widget -->
+<script src="https://s3.tradingview.com/tv.js"></script>
+
+<!-- Your JavaScript -->
+<script src="../js/web3.js"></script>
+
+</body>
+</html>

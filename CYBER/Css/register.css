@@ -1,0 +1,141 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    }
+    
+    body{
+    background:#070b17;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+    color:#fff;
+    position:relative;
+    }
+    
+    .bg-blur{
+    position:absolute;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    filter:blur(140px);
+    opacity:.35;
+    }
+    
+    .blur1{
+    background:#00d4ff;
+    top:-120px;
+    left:-120px;
+    }
+    
+    .blur2{
+    background:#8a2eff;
+    bottom:-120px;
+    right:-120px;
+    }
+    
+    .register-box{
+    width:420px;
+    padding:40px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:20px;
+    text-align:center;
+    }
+    
+    .logo{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+    }
+    
+    .logo i{
+    font-size:30px;
+    color:#ffb400;
+    }
+    
+    .logo h2{
+    font-size:28px;
+    }
+    
+    h1{
+    margin-bottom:25px;
+    }
+    
+    .input-box{
+    display:flex;
+    align-items:center;
+    background:#111d37;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:18px;
+    }
+    
+    .input-box i{
+    color:#00d4ff;
+    margin-right:12px;
+    }
+    
+    .input-box input{
+    width:100%;
+    background:none;
+    border:none;
+    outline:none;
+    color:#fff;
+    font-size:15px;
+    }
+    
+    .signup-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#00d4ff,#8a2eff);
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+    }
+    
+    .signup-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,212,255,.4);
+    }
+    
+    .login-link{
+    margin-top:20px;
+    color:#ccc;
+    }
+    
+    .login-link a{
+    color:#00d4ff;
+    text-decoration:none;
+    font-weight:600;
+    }
+    
+    .back{
+    display:block;
+    margin-top:15px;
+    color:#fff;
+    text-decoration:none;
+    }
+    
+    @media(max-width:480px){
+    
+    .register-box{
+    width:90%;
+    padding:30px 20px;
+    }
+    
+    h1{
+    font-size:28px;
+    }
+    
+    }

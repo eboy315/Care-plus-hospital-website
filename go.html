@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEURAL CANVAS — AI Image Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: rgba(255,255,255,0.03);
+            --border: rgba(255,255,255,0.08);
+            --text-primary: #f0f0f5;
+            --text-secondary: #8b8b9a;
+            --accent: #a78bfa;
+            --accent-glow: rgba(167,139,250,0.3);
+            --success: #34d399;
+            --error: #f87171;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background mesh */
+        .bg-mesh {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(139,92,246,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(59,130,246,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(236,72,153,0.05) 0%, transparent 50%);
+            animation: meshMove 20s ease-in-out infinite;
+        }
+
+        @keyframes meshMove {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 3rem 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #c084fc, #6366f1, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        /* Main Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255,255,255,0.12);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        /* Controls Panel */
+        .controls h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: vertical;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        textarea::placeholder {
+            color: rgba(139,139,154,0.5);
+        }
+
+        /* Model Select */
+        .model-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        .model-btn {
+            padding: 0.6rem 0.8rem;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .model-btn:hover {
+            background: rgba(255,255,255,0.08);
+            color: var(--text-primary);
+        }
+
+        .model-btn.active {
+            background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(99,102,241,0.2));
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Size Presets */
+        .size-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+
+        .size-btn {
+            padding: 0.5rem;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .size-btn:hover {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .size-btn.active {
+            background: rgba(59,130,246,0.15);
+            border-color: #3b82f6;
+            color: #60a5fa;
+        }
+
+        /* Sliders */
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            outline: none;
+            -webkit-appearance: none;
+            margin-top: 0.5rem;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(139,92,246,0.4);
+        }
+
+        .slider-value {
+            text-align: right;
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-top: 0.25rem;
+            font-weight: 600;
+        }
+
+        /* Generate Button */
+        .generate-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #8b5cf6, #6366f1, #3b82f6);
+            background-size: 200% 200%;
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(139,92,246,0.4);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .generate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .generate-btn .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .generate-btn.loading .spinner {
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Output Area */
+        .output-area {
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .placeholder-state {
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .placeholder-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .generated-image {
+            max-width: 100%;
+            max-height: 70vh;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Image Actions */
+        .image-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .image-actions.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .action-btn {
+            padding: 0.6rem 1.2rem;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .action-btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(99,102,241,0.2));
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .action-btn.primary:hover {
+            background: linear-gradient(135deg, rgba(139,92,246,0.3), rgba(99,102,241,0.3));
+        }
+
+        /* ========== VORTEX LOADER ========== */
+        .vortex-container {
+            position: absolute;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .vortex-container.active {
+            display: flex;
+        }
+
+        .vortex-wrapper {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            perspective: 800px;
+        }
+
+        .vortex-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            transform: translate(-50%, -50%);
+            animation: vortexSpin 3s linear infinite;
+        }
+
+        .vortex-ring:nth-child(1) {
+            width: 60px;
+            height: 60px;
+            border-top-color: #c084fc;
+            border-right-color: rgba(192, 132, 252, 0.3);
+            animation-duration: 1.5s;
+            box-shadow: 0 0 20px rgba(192, 132, 252, 0.3);
+        }
+
+        .vortex-ring:nth-child(2) {
+            width: 100px;
+            height: 100px;
+            border-top-color: #818cf8;
+            border-left-color: rgba(129, 140, 248, 0.3);
+            animation-duration: 2s;
+            animation-direction: reverse;
+            box-shadow: 0 0 25px rgba(129, 140, 248, 0.25);
+        }
+
+        .vortex-ring:nth-child(3) {
+            width: 140px;
+            height: 140px;
+            border-bottom-color: #60a5fa;
+            border-right-color: rgba(96, 165, 250, 0.3);
+            animation-duration: 2.5s;
+            box-shadow: 0 0 30px rgba(96, 165, 250, 0.2);
+        }
+
+        .vortex-ring:nth-child(4) {
+            width: 180px;
+            height: 180px;
+            border-left-color: #a78bfa;
+            border-top-color: rgba(167, 139, 250, 0.3);
+            animation-duration: 3s;
+            animation-direction: reverse;
+            box-shadow: 0 0 35px rgba(167, 139, 250, 0.15);
+        }
+
+        .vortex-ring:nth-child(5) {
+            width: 220px;
+            height: 220px;
+            border-bottom-color: #c084fc;
+            border-right-color: rgba(192, 132, 252, 0.2);
+            animation-duration: 3.5s;
+            box-shadow: 0 0 40px rgba(192, 132, 252, 0.1);
+        }
+
+        .vortex-ring:nth-child(6) {
+            width: 260px;
+            height: 260px;
+            border-top-color: #6366f1;
+            border-left-color: rgba(99, 102, 241, 0.2);
+            animation-duration: 4s;
+            animation-direction: reverse;
+            box-shadow: 0 0 45px rgba(99, 102, 241, 0.1);
+        }
+
+        @keyframes vortexSpin {
+            0% { transform: translate(-50%, -50%) rotate(0deg) rotateX(60deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg) rotateX(60deg); }
+        }
+
+        /* Vortex particles */
+        .vortex-particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        .vortex-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #c084fc;
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleSwirl 2s ease-in-out infinite;
+        }
+
+        @keyframes particleSwirl {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.5) rotate(720deg);
+            }
+        }
+
+        .vortex-text {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            animation: vortexPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes vortexPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Center glow */
+        .vortex-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #c084fc, transparent 70%);
+            border-radius: 50%;
+            animation: centerPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes centerPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+            50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.4; }
+        }
+
+        /* Gallery */
+        .gallery-section {
+            margin-top: 3rem;
+        }
+
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .gallery-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+        }
+
+        .clear-gallery {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .clear-gallery:hover {
+            color: var(--error);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+            aspect-ratio: 1;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: flex-end;
+            padding: 1rem;
+            gap: 0.5rem;
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item-overlay button {
+            padding: 0.4rem 0.8rem;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            color: white;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .gallery-item-overlay button:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success { border-left: 4px solid var(--success); }
+        .toast.error { border-left: 4px solid var(--error); }
+
+        /* Seed input */
+        .seed-row {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .seed-input {
+            flex: 1;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.6rem 1rem;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .seed-input:focus {
+            border-color: var(--accent);
+        }
+
+        .random-seed {
+            padding: 0.6rem;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+
+        .random-seed:hover {
+            background: rgba(255,255,255,0.08);
+            color: var(--text-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .logo { font-size: 1.8rem; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .model-grid { grid-template-columns: 1fr 1fr; }
+            .vortex-wrapper { width: 200px; height: 200px; }
+            .vortex-ring:nth-child(1) { width: 40px; height: 40px; }
+            .vortex-ring:nth-child(2) { width: 70px; height: 70px; }
+            .vortex-ring:nth-child(3) { width: 100px; height: 100px; }
+            .vortex-ring:nth-child(4) { width: 130px; height: 130px; }
+            .vortex-ring:nth-child(5) { width: 160px; height: 160px; }
+            .vortex-ring:nth-child(6) { width: 190px; height: 190px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-mesh"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="logo">NEURAL CANVAS</h1>
+            <p class="tagline">Generate stunning AI art in seconds — no API key required</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- Controls Panel -->
+            <aside class="glass-card controls">
+                <h2>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent);">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6m4.22-13.22l-4.24 4.24m-4.24 4.24l4.24 4.24M23 12h-6m-6 0H1m20.22 4.22l-4.24-4.24m-4.24-4.24l-4.24 4.24"></path>
+                    </svg>
+                    Configuration
+                </h2>
+
+                <div class="control-group">
+                    <label class="control-label">Prompt</label>
+                    <textarea id="prompt" placeholder="A futuristic cyberpunk city at night with neon lights reflecting on wet streets, highly detailed, 8k, cinematic lighting..."></textarea>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Model</label>
+                    <div class="model-grid" id="modelGrid">
+                        <button class="model-btn active" data-model="flux">Flux</button>
+                        <button class="model-btn" data-model="zimage">ZImage</button>
+                        <button class="model-btn" data-model="gptimage">GPT Image</button>
+                        <button class="model-btn" data-model="seedream5">Seedream 5</button>
+                        <button class="model-btn" data-model="nanobanana">NanoBanana</button>
+                        <button class="model-btn" data-model="kontext">Kontext</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Aspect Ratio</label>
+                    <div class="size-grid" id="sizeGrid">
+                        <button class="size-btn active" data-w="1024" data-h="1024">1:1</button>
+                        <button class="size-btn" data-w="1024" data-h="768">4:3</button>
+                        <button class="size-btn" data-w="768" data-h="1024">3:4</button>
+                        <button class="size-btn" data-w="1024" data-h="576">16:9</button>
+                        <button class="size-btn" data-w="576" data-h="1024">9:16</button>
+                        <button class="size-btn" data-w="1024" data-h="512">2:1</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Seed (for reproducibility)</label>
+                    <div class="seed-row">
+                        <input type="number" id="seedInput" class="seed-input" placeholder="Random" min="0">
+                        <button class="random-seed" id="randomSeed" title="Random seed">🎲</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Quality / Detail</label>
+                    <input type="range" id="qualitySlider" min="1" max="3" value="2" step="1">
+                    <div class="slider-value" id="qualityValue">Standard</div>
+                </div>
+
+                <button class="generate-btn" id="generateBtn">
+                    <span class="spinner"></span>
+                    <span class="btn-text">Generate Image</span>
+                </button>
+            </aside>
+
+            <!-- Output Panel -->
+            <main class="glass-card output-area" id="outputArea">
+                <!-- VORTEX LOADER -->
+                <div class="vortex-container" id="vortexLoader">
+                    <div class="vortex-particles" id="vortexParticles"></div>
+                    <div class="vortex-wrapper">
+                        <div class="vortex-center"></div>
+                        <div class="vortex-ring"></div>
+                        <div class="vortex-ring"></div>
+                        <div class="vortex-ring"></div>
+                        <div class="vortex-ring"></div>
+                        <div class="vortex-ring"></div>
+                        <div class="vortex-ring"></div>
+                    </div>
+                    <div class="vortex-text" id="vortexText">Initializing Neural Vortex...</div>
+                </div>
+
+                <div class="placeholder-state" id="placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <p>Your masterpiece awaits</p>
+                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">Enter a prompt and click Generate</p>
+                </div>
+
+                <img id="resultImage" class="generated-image" style="display: none;" alt="Generated image">
+                
+                <div class="image-actions" id="imageActions">
+                    <button class="action-btn primary" id="downloadBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download
+                    </button>
+                    <button class="action-btn" id="copyUrlBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy URL
+                    </button>
+                    <button class="action-btn" id="regenerateBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                        </svg>
+                        Regenerate
+                    </button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Gallery -->
+        <section class="gallery-section" id="gallerySection" style="display: none;">
+            <div class="gallery-header">
+                <h2>Recent Creations</h2>
+                <button class="clear-gallery" id="clearGallery">Clear all</button>
+            </div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </section>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // State
+        let currentModel = 'flux';
+        let currentWidth = 1024;
+        let currentHeight = 1024;
+        let currentSeed = null;
+        let gallery = JSON.parse(localStorage.getItem('neuralCanvasGallery') || '[]');
+
+        // DOM Elements
+        const promptInput = document.getElementById('prompt');
+        const generateBtn = document.getElementById('generateBtn');
+        const btnText = generateBtn.querySelector('.btn-text');
+        const modelBtns = document.querySelectorAll('.model-btn');
+        const sizeBtns = document.querySelectorAll('.size-btn');
+        const seedInput = document.getElementById('seedInput');
+        const randomSeedBtn = document.getElementById('randomSeed');
+        const qualitySlider = document.getElementById('qualitySlider');
+        const qualityValue = document.getElementById('qualityValue');
+        const outputArea = document.getElementById('outputArea');
+        const placeholder = document.getElementById('placeholder');
+        const resultImage = document.getElementById('resultImage');
+        const vortexLoader = document.getElementById('vortexLoader');
+        const vortexText = document.getElementById('vortexText');
+        const vortexParticles = document.getElementById('vortexParticles');
+        const imageActions = document.getElementById('imageActions');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const copyUrlBtn = document.getElementById('copyUrlBtn');
+        const regenerateBtn = document.getElementById('regenerateBtn');
+        const gallerySection = document.getElementById('gallerySection');
+        const galleryGrid = document.getElementById('galleryGrid');
+        const clearGalleryBtn = document.getElementById('clearGallery');
+        const toast = document.getElementById('toast');
+
+        // Quality map
+        const qualityMap = { 1: 'Low', 2: 'Standard', 3: 'High / HD' };
+
+        // Vortex text cycling
+        const vortexMessages = [
+            "Initializing Neural Vortex...",
+            "Warping through latent space...",
+            "Aligning diffusion tensors...",
+            "Synthesizing pixels...",
+            "Rendering reality...",
+            "Polishing dimensions...",
+            "Finalizing masterpiece..."
+        ];
+
+        // Create vortex particles
+        function createVortexParticles() {
+            vortexParticles.innerHTML = '';
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'vortex-particle';
+                const angle = (i / 30) * 360;
+                const distance = 50 + Math.random() * 100;
+                const duration = 1.5 + Math.random() * 2;
+                const delay = Math.random() * 2;
+                
+                particle.style.left = `calc(50% + ${Math.cos(angle * Math.PI / 180) * distance}px)`;
+                particle.style.top = `calc(50% + ${Math.sin(angle * Math.PI / 180) * distance}px)`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.background = `hsl(${260 + Math.random() * 60}, 80%, 70%)`;
+                particle.style.boxShadow = `0 0 6px ${particle.style.background}`;
+                
+                vortexParticles.appendChild(particle);
+            }
+        }
+
+        // Cycle vortex text
+        let vortexTextInterval;
+        function startVortexText() {
+            let index = 0;
+            vortexText.textContent = vortexMessages[0];
+            vortexTextInterval = setInterval(() => {
+                index = (index + 1) % vortexMessages.length;
+                vortexText.style.opacity = '0';
+                setTimeout(() => {
+                    vortexText.textContent = vortexMessages[index];
+                    vortexText.style.opacity = '1';
+                }, 200);
+            }, 2500);
+        }
+
+        function stopVortexText() {
+            clearInterval(vortexTextInterval);
+        }
+
+        // Model selection
+        modelBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                modelBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentModel = btn.dataset.model;
+            });
+        });
+
+        // Size selection
+        sizeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                sizeBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentWidth = parseInt(btn.dataset.w);
+                currentHeight = parseInt(btn.dataset.h);
+            });
+        });
+
+        // Quality slider
+        qualitySlider.addEventListener('input', () => {
+            qualityValue.textContent = qualityMap[qualitySlider.value];
+        });
+
+        // Random seed
+        randomSeedBtn.addEventListener('click', () => {
+            seedInput.value = Math.floor(Math.random() * 2147483647);
+        });
+
+        // Toast
+        function showToast(message, type = 'success') {
+            toast.textContent = message;
+            toast.className = `toast ${type}`;
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Generate Image
+        async function generateImage(isRegeneration = false) {
+            const prompt = promptInput.value.trim();
+            if (!prompt) {
+                showToast('Please enter a prompt first', 'error');
+                promptInput.focus();
+                return;
+            }
+
+            const seed = seedInput.value ? parseInt(seedInput.value) : Math.floor(Math.random() * 2147483647);
+            if (!isRegeneration) currentSeed = seed;
+
+            // UI State
+            generateBtn.disabled = true;
+            generateBtn.classList.add('loading');
+            btnText.textContent = 'Generating...';
+            
+            // Activate VORTEX
+            createVortexParticles();
+            vortexLoader.classList.add('active');
+            startVortexText();
+            
+            placeholder.style.display = 'none';
+            resultImage.style.display = 'none';
+            imageActions.classList.remove('visible');
+
+            // Build URL using Pollinations.ai free API
+            const encodedPrompt = encodeURIComponent(prompt);
+            const qualityParam = qualitySlider.value == 3 ? '&quality=hd' : qualitySlider.value == 1 ? '&quality=low' : '';
+            const seedParam = `&seed=${isRegeneration ? Math.floor(Math.random() * 2147483647) : seed}`;
+            const nologoParam = '&nologo=true';
+            
+            const imageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?model=${currentModel}&width=${currentWidth}&height=${currentHeight}${seedParam}${qualityParam}${nologoParam}`;
+
+            try {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                
+                await new Promise((resolve, reject) => {
+                    img.onload = resolve;
+                    img.onerror = reject;
+                    img.src = imageUrl;
+                });
+
+                // Deactivate vortex
+                vortexLoader.classList.remove('active');
+                stopVortexText();
+                
+                resultImage.src = imageUrl;
+                resultImage.style.display = 'block';
+                imageActions.classList.add('visible');
+                
+                addToGallery(imageUrl, prompt, currentModel);
+                showToast('Image generated successfully!');
+            } catch (error) {
+                console.error('Generation failed:', error);
+                vortexLoader.classList.remove('active');
+                stopVortexText();
+                showToast('Generation failed. Please try again.', 'error');
+                placeholder.style.display = 'block';
+            } finally {
+                generateBtn.disabled = false;
+                generateBtn.classList.remove('loading');
+                btnText.textContent = 'Generate Image';
+            }
+        }
+
+        generateBtn.addEventListener('click', () => generateImage(false));
+        regenerateBtn.addEventListener('click', () => generateImage(true));
+
+        // Download
+        downloadBtn.addEventListener('click', async () => {
+            try {
+                const response = await fetch(resultImage.src);
+                const blob = await response.blob();
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `neural-canvas-${Date.now()}.png`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Download started');
+            } catch (err) {
+                showToast('Download failed', 'error');
+            }
+        });
+
+        // Copy URL
+        copyUrlBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(resultImage.src).then(() => {
+                showToast('URL copied to clipboard');
+            }).catch(() => {
+                showToast('Failed to copy', 'error');
+            });
+        });
+
+        // Gallery functions
+        function addToGallery(url, prompt, model) {
+            const item = { url, prompt, model, timestamp: Date.now() };
+            gallery.unshift(item);
+            if (gallery.length > 12) gallery.pop();
+            localStorage.setItem('neuralCanvasGallery', JSON.stringify(gallery));
+            renderGallery();
+        }
+
+        function renderGallery() {
+            if (gallery.length === 0) {
+                gallerySection.style.display = 'none';
+                return;
+            }
+            
+            gallerySection.style.display = 'block';
+            galleryGrid.innerHTML = gallery.map((item, index) => `
+                <div class="gallery-item" onclick="loadFromGallery(${index})">
+                    <img src="${item.url}" alt="${item.prompt}" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <button onclick="event.stopPropagation(); downloadGalleryItem('${item.url}')">Download</button>
+                        <button onclick="event.stopPropagation(); deleteGalleryItem(${index})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.loadFromGallery = (index) => {
+            const item = gallery[index];
+            resultImage.src = item.url;
+            resultImage.style.display = 'block';
+            placeholder.style.display = 'none';
+            imageActions.classList.add('visible');
+            promptInput.value = item.prompt;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.downloadGalleryItem = async (url) => {
+            try {
+                const response = await fetch(url);
+                const blob = await response.blob();
+                const blobUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = `neural-canvas-${Date.now()}.png`;
+                a.click();
+                URL.revokeObjectURL(blobUrl);
+            } catch (err) {
+                showToast('Download failed', 'error');
+            }
+        };
+
+        window.deleteGalleryItem = (index) => {
+            gallery.splice(index, 1);
+            localStorage.setItem('neuralCanvasGallery', JSON.stringify(gallery));
+            renderGallery();
+        };
+
+        clearGalleryBtn.addEventListener('click', () => {
+            if (confirm('Clear all gallery items?')) {
+                gallery = [];
+                localStorage.removeItem('neuralCanvasGallery');
+                renderGallery();
+            }
+        });
+
+        // Enter key to generate
+        promptInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && e.metaKey) {
+                generateImage(false);
+            }
+        });
+
+        // Init
+        renderGallery();
+
+        // Demo prompt on load
+        if (!promptInput.value) {
+            promptInput.value = "A majestic dragon perched on a crystal mountain peak at sunset, fantasy art, highly detailed, volumetric lighting, 8k";
+        }
+    </script>
+</body>
+</html>

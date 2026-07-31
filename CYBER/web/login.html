@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Web3X Login</title>
+    <link rel="stylesheet" href="../Css/login.css">
+    <link rel="stylesheet" href="../php/login.php">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- Background Effects -->
+    <div class="bg-blur blur1"></div>
+    <div class="bg-blur blur2"></div>
+
+    <!-- ==========================
+         LOGIN CONTAINER
+    =========================== -->
+
+    <div class="login-container">
+
+        <!-- Logo -->
+
+        <div class="logo">
+
+            <i class="fa-brands fa-bitcoin"></i>
+
+            <h2>Web3X</h2>
+
+        </div>
+
+        <h1>Welcome Back</h1>
+
+        <p>Login to your Web3 Exchange account.</p>
+
+        <!-- Login Form -->
+
+        <form id="loginForm" action="login.php" method="POST">
+
+            <!-- Email -->
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email Address"
+                    autocomplete="email"
+                    required>
+
+            </div>
+
+            <!-- Password -->
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                    required>
+
+            </div>
+
+            <!-- Remember Me / Forgot Password -->
+
+            <div class="options">
+
+                <label>
+
+                    <input type="checkbox" name="remember">
+
+                    Remember Me
+
+                </label>
+
+                <a href="forgot-password.html">
+
+                    Forgot Password?
+
+                </a>
+
+            </div>
+
+            <!-- Login Button -->
+
+            <button type="submit" class="login-btn">
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+
+                Login
+
+            </button>
+
+            <!-- Divider -->
+
+            <div class="divider">
+
+                <span>OR</span>
+
+            </div>
+
+            <!-- Google -->
+
+            <button type="button" class="social-btn google">
+
+                <i class="fab fa-google"></i>
+
+                Continue with Google
+
+            </button>
+
+            <!-- GitHub -->
+
+            <button type="button" class="social-btn github">
+
+                <i class="fab fa-github"></i>
+
+                Continue with GitHub
+
+            </button>
+
+            <!-- MetaMask -->
+
+            <button type="button" class="social-btn metamask">
+
+                <i class="fa-brands fa-ethereum"></i>
+
+                Connect MetaMask
+
+            </button>
+
+            <!-- Register -->
+
+            <p class="register">
+
+                Don't have an account?
+
+                <a href="register.html">
+
+                    Create Wallet
+
+                </a>
+
+            </p>
+
+            <!-- Back -->
+
+            <a href="web3.html" class="back">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Home
+
+            </a>
+
+        </form>
+
+    </div>
+
+    <!-- ==========================
+         LOADING SPINNER
+    =========================== -->
+
+    <div class="loader" id="loader">
+
+        <div class="spinner"></div>
+
+        <p>Signing In...</p>
+
+    </div>
+
+    <!-- ==========================
+         SUCCESS NOTIFICATION
+    =========================== -->
+
+    <div class="notification success" id="success">
+
+        <i class="fas fa-circle-check"></i>
+
+        <span>Login Successful!</span>
+
+    </div>
+
+    <!-- ==========================
+         ERROR NOTIFICATION
+    =========================== -->
+
+    <div class="notification error" id="error">
+
+        <i class="fas fa-circle-xmark"></i>
+
+        <span>Invalid Email or Password!</span>
+
+    </div>
+
+    <!-- JavaScript -->
+
+    <script src="../js/login.js"></script>
+
+</body>
+
+</html>
